@@ -8,8 +8,11 @@ export async function parsePDF(file: File): Promise<PDFChunk[]> {
   const arrayBuffer = await file.arrayBuffer();
 
   try {
-    const pdfjsLib = (await import('pdfjs-dist')).default;
-    pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
+    const pdfjsLib = await import('pdfjs-dist');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
+      'pdfjs-dist/build/pdf.worker.min.mjs',
+      import.meta.url
+    ).href;
 
     const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
     const chunks: PDFChunk[] = [];

@@ -40,17 +40,19 @@ export default function DocumentUpload({ userId, onClose, onUploaded }: Document
     setProgress(0);
     setError('');
 
+    let document: Document | null = null;
+
     try {
       setProgress(10);
 
-      const document = await documentService.uploadDocument(file.name, file.size, userId);
+      document = await documentService.uploadDocument(file.name, file.size, userId);
       setProgress(30);
 
       const chunks = await parsePDF(file);
       setProgress(60);
 
       const chunkData = chunks.map((chunk, index) => ({
-        document_id: document.id,
+        document_id: document!.id,
         chunk_index: index,
         content: chunk.content,
         page_number: chunk.page_number,
@@ -65,12 +67,16 @@ export default function DocumentUpload({ userId, onClose, onUploaded }: Document
 
       setSuccess(true);
       setTimeout(() => {
-        onUploaded(document);
+        onUploaded(document!);
         setFile(null);
         setSuccess(false);
         onClose();
       }, 1500);
     } catch (err: any) {
+      console.error('Upload error:', err);
+      if (document) {
+        await documentService.updateDocumentStatus(document.id, 'failed').catch(console.error);
+      }
       setError(err.message || 'Failed to upload document');
       setUploading(false);
     }

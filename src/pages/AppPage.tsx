@@ -56,6 +56,9 @@ export default function AppPage() {
   const handleDocumentUploaded = async (document: Document) => {
     setDocuments((prev) => [document, ...prev]);
     setShowUploadModal(false);
+    if (user) {
+      await fetchDocuments(user.id);
+    }
   };
 
   const handleSelectDocument = (doc: Document) => {
