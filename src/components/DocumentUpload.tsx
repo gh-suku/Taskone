@@ -84,13 +84,13 @@ export default function DocumentUpload({ userId, onClose, onUploaded }: Document
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">
-        <div className="flex items-center justify-between p-6 border-b border-slate-200">
-          <h2 className="text-2xl font-bold text-slate-900">Upload Document</h2>
+      <div className="bg-white rounded-2xl shadow-lg w-full max-w-md">
+        <div className="flex items-center justify-between p-6 border-b border-border">
+          <h2 className="text-2xl font-bold text-primary-900">Upload Document</h2>
           <button
             onClick={onClose}
             disabled={uploading}
-            className="text-slate-500 hover:text-slate-700 disabled:opacity-50"
+            className="text-primary-500 hover:text-primary-700 disabled:opacity-50"
           >
             <X className="w-6 h-6" />
           </button>
@@ -114,8 +114,8 @@ export default function DocumentUpload({ userId, onClose, onUploaded }: Document
           <div
             className={`border-2 border-dashed rounded-lg p-8 text-center transition ${
               file
-                ? 'border-blue-300 bg-blue-50'
-                : 'border-slate-300 hover:border-slate-400'
+                ? 'border-secondary-400 bg-secondary-50'
+                : 'border-border hover:border-border'
             }`}
           >
             <input
@@ -127,23 +127,23 @@ export default function DocumentUpload({ userId, onClose, onUploaded }: Document
               id="pdf-input"
             />
             <label htmlFor="pdf-input" className="cursor-pointer block">
-              <Upload className="w-12 h-12 text-slate-400 mx-auto mb-2" />
-              <p className="font-semibold text-slate-900">
+              <Upload className="w-12 h-12 text-primary-400 mx-auto mb-2" />
+              <p className="font-semibold text-primary-900">
                 {file ? file.name : 'Choose PDF or drag and drop'}
               </p>
-              <p className="text-sm text-slate-600 mt-1">Max file size: 50MB</p>
+              <p className="text-sm text-primary-700 mt-1">Max file size: 50MB</p>
             </label>
           </div>
 
           {uploading && (
             <div>
               <div className="flex items-center justify-between mb-2">
-                <p className="text-sm font-medium text-slate-900">Processing document...</p>
-                <p className="text-sm text-slate-600">{progress}%</p>
+                <p className="text-sm font-medium text-primary-900">Processing document...</p>
+                <p className="text-sm text-primary-700">{progress}%</p>
               </div>
-              <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-primary-200 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-blue-600 to-blue-700 transition-all duration-300"
+                  className="h-full bg-secondary-500 transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -154,14 +154,14 @@ export default function DocumentUpload({ userId, onClose, onUploaded }: Document
             <button
               onClick={onClose}
               disabled={uploading}
-              className="flex-1 px-4 py-2.5 border border-slate-300 text-slate-700 rounded-lg font-semibold hover:bg-slate-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 px-4 py-2.5 border border-border text-primary-700 rounded-lg font-semibold hover:bg-bg transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Cancel
             </button>
             <button
               onClick={handleUpload}
               disabled={!file || uploading || success}
-              className="flex-1 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg font-semibold hover:shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="flex-1 px-4 py-2.5 bg-secondary-500 text-white rounded-lg font-semibold hover:bg-secondary-600 hover:shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {uploading && <Loader className="w-4 h-4 animate-spin" />}
               {uploading ? 'Uploading...' : 'Upload'}

@@ -73,26 +73,26 @@ export default function AppPage() {
 
   if (loading) {
     return (
-      <div className="h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center">
-        <Loader className="w-8 h-8 text-blue-600 animate-spin" />
+      <div className="h-screen bg-bg flex items-center justify-center">
+        <Loader className="w-8 h-8 text-secondary-500 animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex flex-col">
-      <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+    <div className="h-screen bg-bg flex flex-col">
+      <header className="bg-white border-b border-border px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">
+          <div className="w-10 h-10 bg-secondary-500 rounded-lg flex items-center justify-center">
             <FileText className="w-6 h-6 text-white" />
           </div>
-          <span className="text-xl font-bold text-slate-900">PDFReasoner</span>
+          <span className="text-xl font-bold text-primary-900">PDFReasoner</span>
         </div>
         <div className="flex items-center gap-4">
-          {user && <span className="text-slate-600">{user.email}</span>}
+          {user && <span className="text-primary-700">{user.email}</span>}
           <button
             onClick={handleSignOut}
-            className="flex items-center gap-2 px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg transition"
+            className="flex items-center gap-2 px-4 py-2 text-primary-600 hover:bg-bg rounded-lg transition"
           >
             <LogOut className="w-4 h-4" />
             Sign Out
@@ -105,12 +105,12 @@ export default function AppPage() {
           <div className="max-w-7xl mx-auto px-6 py-8">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h1 className="text-3xl font-bold text-slate-900">My Documents</h1>
-                <p className="text-slate-600 mt-1">Upload and analyze your PDF documents</p>
+                <h1 className="text-3xl font-bold text-primary-900">My Documents</h1>
+                <p className="text-primary-700 mt-1">Upload and analyze your PDF documents</p>
               </div>
               <button
                 onClick={() => setShowUploadModal(true)}
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg font-semibold hover:shadow-lg transition"
+                className="flex items-center gap-2 px-6 py-3 bg-secondary-500 text-white rounded-lg font-semibold hover:bg-secondary-600 hover:shadow-lg transition"
               >
                 <Plus className="w-5 h-5" />
                 Upload Document
@@ -126,13 +126,13 @@ export default function AppPage() {
             )}
 
             {documents.length === 0 ? (
-              <div className="text-center py-16 bg-white rounded-xl border-2 border-dashed border-slate-300">
-                <Upload className="w-16 h-16 text-slate-400 mx-auto mb-4" />
-                <h2 className="text-xl font-semibold text-slate-900 mb-2">No documents yet</h2>
-                <p className="text-slate-600 mb-6">Upload your first PDF to get started</p>
+              <div className="text-center py-16 bg-white rounded-xl border-2 border-dashed border-border">
+                <Upload className="w-16 h-16 text-primary-300 mx-auto mb-4" />
+                <h2 className="text-xl font-semibold text-primary-900 mb-2">No documents yet</h2>
+                <p className="text-primary-700 mb-6">Upload your first PDF to get started</p>
                 <button
                   onClick={() => setShowUploadModal(true)}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-secondary-500 text-white rounded-lg font-semibold hover:bg-secondary-600 transition"
                 >
                   <Upload className="w-5 h-5" />
                   Upload Document

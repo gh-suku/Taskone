@@ -93,25 +93,25 @@ export default function ChatInterface({ document, onBack }: ChatInterfaceProps) 
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
-      <div className="bg-white border-b border-slate-200 px-6 py-4 flex items-center gap-4">
+      <div className="bg-white border-b border-border px-6 py-4 flex items-center gap-4">
         <button
           onClick={onBack}
-          className="p-2 hover:bg-slate-100 rounded-lg transition"
+          className="p-2 hover:bg-bg rounded-lg transition"
         >
-          <ArrowLeft className="w-5 h-5 text-slate-600" />
+          <ArrowLeft className="w-5 h-5 text-primary-600" />
         </button>
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-50 rounded-lg flex items-center justify-center">
-            <FileText className="w-6 h-6 text-blue-600" />
+          <div className="w-10 h-10 bg-secondary-100 rounded-lg flex items-center justify-center">
+            <FileText className="w-6 h-6 text-secondary-500" />
           </div>
           <div>
-            <h2 className="font-semibold text-slate-900">{document.filename}</h2>
-            <p className="text-sm text-slate-500">{document.status === 'ready' ? 'Ready for analysis' : 'Processing...'}</p>
+            <h2 className="font-semibold text-primary-900">{document.filename}</h2>
+            <p className="text-sm text-primary-500">{document.status === 'ready' ? 'Ready for analysis' : 'Processing...'}</p>
           </div>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-6 py-8 space-y-6 bg-gradient-to-b from-slate-50 to-slate-100">
+      <div className="flex-1 overflow-y-auto px-6 py-8 space-y-6 bg-bg">
         {error && (
           <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex gap-3 sticky top-0">
             <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
@@ -130,11 +130,11 @@ export default function ChatInterface({ document, onBack }: ChatInterfaceProps) 
         {messages.length === 0 ? (
           <div className="h-full flex items-center justify-center">
             <div className="text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FileText className="w-8 h-8 text-blue-600" />
+              <div className="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FileText className="w-8 h-8 text-secondary-500" />
               </div>
-              <h3 className="text-xl font-semibold text-slate-900 mb-2">Start Asking Questions</h3>
-              <p className="text-slate-600">Ask anything about this document and I'll provide detailed answers with citations.</p>
+              <h3 className="text-xl font-semibold text-primary-900 mb-2">Start Asking Questions</h3>
+              <p className="text-primary-700">Ask anything about this document and I'll provide detailed answers with citations.</p>
             </div>
           </div>
         ) : (
@@ -147,20 +147,20 @@ export default function ChatInterface({ document, onBack }: ChatInterfaceProps) 
                 <div
                   className={`max-w-xl px-6 py-3 rounded-lg ${
                     msg.role === 'user'
-                      ? 'bg-blue-600 text-white rounded-br-none'
-                      : 'bg-white text-slate-900 border border-slate-200 rounded-bl-none shadow-sm'
+                      ? 'bg-secondary-500 text-white rounded-br-none'
+                      : 'bg-white text-primary-900 border border-border rounded-bl-none shadow-sm'
                   }`}
                 >
                   <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
                   {msg.sources.length > 0 && msg.role === 'assistant' && (
-                    <div className="mt-3 pt-3 border-t border-slate-200">
+                    <div className="mt-3 pt-3 border-t border-border">
                       <p className="text-xs font-semibold mb-2">Sources:</p>
                       <div className="space-y-1">
                         {msg.sources.map((source) => (
                           <a
                             key={source.chunk_id}
                             href="#"
-                            className="text-xs text-blue-600 hover:underline block"
+                            className="text-xs text-secondary-600 hover:underline block"
                           >
                             Page {source.page_number}
                           </a>
@@ -173,8 +173,8 @@ export default function ChatInterface({ document, onBack }: ChatInterfaceProps) 
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="bg-white text-slate-900 border border-slate-200 rounded-lg rounded-bl-none shadow-sm px-6 py-3">
-                  <Loader className="w-5 h-5 text-blue-600 animate-spin" />
+                <div className="bg-white text-primary-900 border border-border rounded-lg rounded-bl-none shadow-sm px-6 py-3">
+                  <Loader className="w-5 h-5 text-secondary-500 animate-spin" />
                 </div>
               </div>
             )}
@@ -183,7 +183,7 @@ export default function ChatInterface({ document, onBack }: ChatInterfaceProps) 
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="bg-white border-t border-slate-200 px-6 py-4">
+      <div className="bg-white border-t border-border px-6 py-4">
         <form onSubmit={handleSendMessage} className="flex gap-3">
           <input
             type="text"
@@ -191,12 +191,12 @@ export default function ChatInterface({ document, onBack }: ChatInterfaceProps) 
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask a question about this document..."
             disabled={loading}
-            className="flex-1 px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
+            className="flex-1 px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={!input.trim() || loading}
-            className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg font-semibold hover:shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-6 py-2.5 bg-secondary-500 text-white rounded-lg font-semibold hover:bg-secondary-600 hover:shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           >
             {loading ? (
               <Loader className="w-4 h-4 animate-spin" />

@@ -22,11 +22,11 @@ export default function DocumentList({ documents, onSelectDocument }: DocumentLi
         <div
           key={doc.id}
           onClick={() => onSelectDocument(doc)}
-          className="bg-white rounded-xl p-6 border border-slate-200 hover:border-blue-300 hover:shadow-lg cursor-pointer transition group"
+          className="bg-white rounded-xl p-6 border border-border hover:border-secondary-300 hover:shadow-md cursor-pointer transition group"
         >
           <div className="flex items-start justify-between mb-4">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-50 rounded-lg flex items-center justify-center group-hover:from-blue-200 transition">
-              <FileText className="w-6 h-6 text-blue-600" />
+            <div className="w-12 h-12 bg-secondary-100 rounded-lg flex items-center justify-center group-hover:bg-secondary-200 transition">
+              <FileText className="w-6 h-6 text-secondary-500" />
             </div>
             <span
               className={`px-3 py-1 rounded-full text-xs font-semibold ${
@@ -36,29 +36,29 @@ export default function DocumentList({ documents, onSelectDocument }: DocumentLi
                   ? 'bg-yellow-100 text-yellow-700'
                   : doc.status === 'failed'
                   ? 'bg-red-100 text-red-700'
-                  : 'bg-blue-100 text-blue-700'
+                  : 'bg-primary-100 text-primary-700'
               }`}
             >
               {doc.status.charAt(0).toUpperCase() + doc.status.slice(1)}
             </span>
           </div>
 
-          <h3 className="font-semibold text-slate-900 mb-2 truncate">{doc.filename}</h3>
+          <h3 className="font-semibold text-primary-900 mb-2 truncate">{doc.filename}</h3>
 
-          <div className="space-y-2 text-sm text-slate-600">
+          <div className="space-y-2 text-sm text-primary-700">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-slate-400" />
+              <Calendar className="w-4 h-4 text-primary-400" />
               <span>{formatDistanceToNow(new Date(doc.created_at), { addSuffix: true })}</span>
             </div>
             <div className="flex items-center gap-2">
-              <HardDrive className="w-4 h-4 text-slate-400" />
+              <HardDrive className="w-4 h-4 text-primary-400" />
               <span>{formatFileSize(doc.file_size)}</span>
             </div>
           </div>
 
           {doc.status === 'ready' && (
-            <div className="mt-4 pt-4 border-t border-slate-100">
-              <p className="text-xs text-slate-500">Click to start analyzing</p>
+            <div className="mt-4 pt-4 border-t border-border">
+              <p className="text-xs text-primary-500">Click to start analyzing</p>
             </div>
           )}
         </div>
